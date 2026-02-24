@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Stack + AI/ML Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent1: #00ff88;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #06b6d4;
+    --accent5: #f43f5e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #13131f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 0 80px;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(0,255,136,0.3);
+    color: var(--accent1);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #ffffff 0%, #00ff88 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+
+  /* Timeline overview */
+  .timeline-bar {
+    display: flex;
+    gap: 4px;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 8px;
+  }
+  .tl-seg {
+    height: 100%;
+    border-radius: 2px;
+    flex: 1;
+    animation: barGrow 1.5s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Month labels */
+  .month-labels {
+    display: flex;
+    justify-content: space-between;
+    max-width: 700px;
+    margin: 0 auto 60px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* SECTION HEADERS */
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    margin-top: 64px;
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    opacity: 0.12;
+    line-height: 1;
+  }
+
+  .phase-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .phase-info .phase-meta {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .phase-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .card.green::before { background: var(--accent1); }
+  .card.purple::before { background: var(--accent2); }
+  .card.amber::before { background: var(--accent3); }
+  .card.cyan::before { background: var(--accent4); }
+  .card.rose::before { background: var(--accent5); }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .card .duration {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .card ul {
+    list-style: none;
+  }
+
+  .card ul li {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .card ul li:last-child { border-bottom: none; }
+
+  .card ul li::before {
+    content: '▸';
+    font-size: 10px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .card.green ul li::before { color: var(--accent1); }
+  .card.purple ul li::before { color: var(--accent2); }
+  .card.amber ul li::before { color: var(--accent3); }
+  .card.cyan ul li::before { color: var(--accent4); }
+  .card.rose ul li::before { color: var(--accent5); }
+
+  .project-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .green .project-tag { background: rgba(0,255,136,0.1); color: var(--accent1); }
+  .purple .project-tag { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .amber .project-tag { background: rgba(245,158,11,0.1); color: var(--accent3); }
+  .cyan .project-tag { background: rgba(6,182,212,0.1); color: var(--accent4); }
+  .rose .project-tag { background: rgba(244,63,94,0.1); color: var(--accent5); }
+
+  /* DSA Monthly Track */
+  .dsa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .dsa-month {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .dsa-month:hover { transform: scale(1.02); }
+
+  .dsa-month .mo-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .dsa-month .mo-topic {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .dsa-month .mo-count {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Daily schedule */
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .schedule { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .dsa-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .schedule-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .schedule-block .time {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .schedule-block .time-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .schedule-block p {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+
+  /* Master timeline */
+  .master-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .master-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4), var(--accent5), var(--accent1));
+  }
+
+  .mt-item {
+    position: relative;
+    padding: 16px 0 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .mt-item:last-child { border-bottom: none; }
+
+  .mt-dot {
+    position: absolute;
+    left: -34px;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+
+  .mt-item .mt-month {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .mt-item .mt-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .mt-item .mt-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .mt-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Rule of 70-20-10 */
+  .rule-bar {
+    display: grid;
+    grid-template-columns: 70fr 20fr 10fr;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .rule-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 64px 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+  }
+
+  .highlight { color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">Complete Developer Roadmap</div>
+    <h1>MERN Stack + DSA<br>+ AI / ML / DL</h1>
+    <p class="subtitle">// 6–12 month structured plan · From zero to job-ready</p>
+
+    <!-- 70-20-10 Rule -->
+    <div class="rule-bar">
+      <div class="rule-seg" style="background: rgba(0,255,136,0.2); color: var(--accent1);">70% — Active Building</div>
+      <div class="rule-seg" style="background: rgba(124,58,237,0.2); color: #a78bfa;">20% — Concept Learning</div>
+      <div class="rule-seg" style="background: rgba(245,158,11,0.2); color: var(--accent3);">10% — Problem Solving</div>
+    </div>
+
+    <div class="timeline-bar">
+      <div class="tl-seg" style="background: var(--accent1); flex: 2;"></div>
+      <div class="tl-seg" style="background: var(--accent2); flex: 2;"></div>
+      <div class="tl-seg" style="background: var(--accent4); flex: 2;"></div>
+      <div class="tl-seg" style="background: var(--accent3); flex: 3;"></div>
+      <div class="tl-seg" style="background: var(--accent5); flex: 3;"></div>
+    </div>
+    <div class="month-labels">
+      <span>Month 1</span><span>Month 2</span><span>Month 3</span><span>Month 4</span><span>Month 5</span><span>Month 6+</span>
+    </div>
+  </header>
+
+  <!-- DAILY LEARNING CYCLE -->
+  <div class="phase-header">
+    <div class="phase-num">00</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent1);">Daily Learning Cycle</h2>
+      <div class="phase-meta">// 2.5 HOURS/DAY · CONSISTENT · NON-NEGOTIABLE</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="schedule">
+    <div class="schedule-block" style="border-color: rgba(0,255,136,0.2);">
+      <div class="time" style="color: var(--accent1);">30m</div>
+      <div class="time-label">MORNING · CONCEPT</div>
+      <p>Learn one concept (e.g., JS arrays, React hooks). Read docs. Take notes.</p>
+    </div>
+    <div class="schedule-block" style="border-color: rgba(124,58,237,0.2);">
+      <div class="time" style="color: #a78bfa;">1h</div>
+      <div class="time-label">MORNING · BUILD</div>
+      <p>Build with AI. Implement the concept. Break it, fix it, improve it. Understand code line-by-line.</p>
+    </div>
+    <div class="schedule-block" style="border-color: rgba(245,158,11,0.2);">
+      <div class="time" style="color: var(--accent3);">1h</div>
+      <div class="time-label">EVENING · DSA</div>
+      <p>Solve 2–4 LeetCode/HackerRank problems. Practice problems from current month's topic.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 1: FRONTEND -->
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent1);">Master Frontend</h2>
+      <div class="phase-meta">// MONTHS 1–2 · HTML · CSS · JS · REACT</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card green">
+      <div class="card-icon">🏗️</div>
+      <h3>HTML & CSS</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>Semantic HTML5 structure & accessibility</li>
+        <li>Flexbox & CSS Grid layouts</li>
+        <li>Responsive design & media queries</li>
+        <li>CSS animations & transitions</li>
+      </ul>
+      <div class="project-tag">📁 Project: Portfolio Website</div>
+    </div>
+    <div class="card green">
+      <div class="card-icon">⚡</div>
+      <h3>JavaScript Basics</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>Variables, arrays, objects, functions</li>
+        <li>ES6+: arrow fns, destructuring, spread</li>
+        <li>DOM manipulation & Events</li>
+        <li>Fetch API & Promises / async-await</li>
+      </ul>
+      <div class="project-tag">📁 Project: Weather App with API</div>
+    </div>
+    <div class="card green">
+      <div class="card-icon">🔀</div>
+      <h3>Git & GitHub</h3>
+      <div class="duration">1–2 WEEKS</div>
+      <ul>
+        <li>Version control fundamentals</li>
+        <li>Branching & merging strategies</li>
+        <li>Pull requests & conflict resolution</li>
+        <li>GitHub profile & commit hygiene</li>
+      </ul>
+      <div class="project-tag">📁 Practice: Open Source PRs</div>
+    </div>
+    <div class="card green">
+      <div class="card-icon">⚛️</div>
+      <h3>React.js</h3>
+      <div class="duration">3–4 WEEKS</div>
+      <ul>
+        <li>Components, props & state management</li>
+        <li>Hooks: useState, useEffect, useContext</li>
+        <li>React Router for SPA navigation</li>
+        <li>Tailwind CSS for styling</li>
+        <li>API integration & data fetching</li>
+      </ul>
+      <div class="project-tag">📁 Project: Movie Search App</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2: BACKEND -->
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent2);">Master Backend</h2>
+      <div class="phase-meta">// MONTHS 3–4 · NODE.JS · EXPRESS · MONGODB</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card purple">
+      <div class="card-icon">🟢</div>
+      <h3>Node.js & Express</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>Node.js runtime, modules & npm</li>
+        <li>Build RESTful APIs with Express</li>
+        <li>Middleware: body-parser, cors, morgan</li>
+        <li>HTTP methods & status codes</li>
+        <li>Environment variables & dotenv</li>
+      </ul>
+      <div class="project-tag">📁 Project: Blog API</div>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🍃</div>
+      <h3>MongoDB & Mongoose</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>NoSQL concepts & document model</li>
+        <li>Mongoose schemas & models</li>
+        <li>CRUD operations & queries</li>
+        <li>Relationships: populate & references</li>
+        <li>Indexes & aggregation pipeline</li>
+      </ul>
+      <div class="project-tag">📁 Project: DB-connected REST API</div>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🔐</div>
+      <h3>Authentication</h3>
+      <div class="duration">2 WEEKS</div>
+      <ul>
+        <li>JWT — sign, verify, refresh tokens</li>
+        <li>bcrypt password hashing</li>
+        <li>Protected routes & role-based auth</li>
+        <li>Input validation (Joi / express-validator)</li>
+        <li>OAuth2 basics (Google login)</li>
+      </ul>
+      <div class="project-tag">📁 Project: Complete Auth System</div>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🔗</div>
+      <h3>Full Stack Integration</h3>
+      <div class="duration">2 WEEKS</div>
+      <ul>
+        <li>Connect React frontend to Express backend</li>
+        <li>State management with Redux / Zustand</li>
+        <li>Error handling & loading states</li>
+        <li>File uploads with Multer & Cloudinary</li>
+      </ul>
+      <div class="project-tag">📁 Major: E-commerce / Social Media App</div>
+    </div>
+  </div>
+
+  <!-- PHASE 3: PYTHON DSA -->
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent3);">Python DSA</h2>
+      <div class="phase-meta">// MONTHS 1–6 · DAILY 3–4 LEETCODE PROBLEMS</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="dsa-grid">
+    <div class="dsa-month" style="border-color: rgba(0,255,136,0.2);">
+      <div class="mo-label">MONTH 1</div>
+      <div class="mo-topic" style="color: var(--accent1);">Arrays & Strings</div>
+      <div class="mo-count">~60 problems</div>
+    </div>
+    <div class="dsa-month" style="border-color: rgba(0,255,136,0.15);">
+      <div class="mo-label">MONTH 2</div>
+      <div class="mo-topic" style="color: var(--accent1);">Sorting & Searching</div>
+      <div class="mo-count">Binary Search, Two Pointers</div>
+    </div>
+    <div class="dsa-month" style="border-color: rgba(245,158,11,0.2);">
+      <div class="mo-label">MONTH 3</div>
+      <div class="mo-topic" style="color: var(--accent3);">Recursion & Backtracking</div>
+      <div class="mo-count">Stack, Sliding Window</div>
+    </div>
+    <div class="dsa-month" style="border-color: rgba(245,158,11,0.2);">
+      <div class="mo-label">MONTH 4</div>
+      <div class="mo-topic" style="color: var(--accent3);">Stacks, Queues & HashMaps</div>
+      <div class="mo-count">Linked Lists, Frequency Maps</div>
+    </div>
+    <div class="dsa-month" style="border-color: rgba(244,63,94,0.2);">
+      <div class="mo-label">MONTH 5</div>
+      <div class="mo-topic" style="color: var(--accent5);">Trees & Graphs</div>
+      <div class="mo-count">BFS, DFS, Dijkstra</div>
+    </div>
+    <div class="dsa-month" style="border-color: rgba(244,63,94,0.2);">
+      <div class="mo-label">MONTH 6</div>
+      <div class="mo-topic" style="color: var(--accent5);">Dynamic Programming</div>
+      <div class="mo-count">Memoization, Tabulation</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; padding: 16px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; font-size: 12px; color: #94a3b8; line-height: 1.8;">
+    <span style="color: var(--accent3);">// Python Tools for DSA:</span> Use Python for all DSA practice. Master built-in data structures (list, dict, set, deque, heapq). Practice on LeetCode (primary), HackerRank, and Codeforces.
+  </div>
+
+  <!-- PHASE 4: AI/ML/DL -->
+  <div class="phase-header">
+    <div class="phase-num">04</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent4);">AI / ML / Deep Learning</h2>
+      <div class="phase-meta">// START MONTH 4+ · PARALLEL TRACK · 6–12 MONTHS TOTAL</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card cyan">
+      <div class="card-icon">🐍</div>
+      <h3>Python for ML</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>NumPy — arrays, broadcasting, linear algebra</li>
+        <li>Pandas — DataFrames, cleaning, EDA</li>
+        <li>Matplotlib & Seaborn for visualization</li>
+        <li>Jupyter Notebooks workflow</li>
+      </ul>
+      <div class="project-tag">📁 EDA on Kaggle Dataset</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-icon">📐</div>
+      <h3>Math for ML</h3>
+      <div class="duration">3–4 WEEKS (PARALLEL)</div>
+      <ul>
+        <li>Linear Algebra: matrices, vectors, eigenvalues</li>
+        <li>Calculus: derivatives, chain rule, gradients</li>
+        <li>Statistics: probability, distributions, Bayes</li>
+        <li>Optimization: gradient descent variants</li>
+      </ul>
+      <div class="project-tag">📁 Implement GD from scratch</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-icon">🤖</div>
+      <h3>Machine Learning</h3>
+      <div class="duration">6–8 WEEKS</div>
+      <ul>
+        <li>Supervised: Linear/Logistic Regression, SVM, Decision Trees</li>
+        <li>Ensemble: Random Forests, XGBoost, Gradient Boosting</li>
+        <li>Unsupervised: K-Means, PCA, DBSCAN</li>
+        <li>Model evaluation: cross-val, confusion matrix, ROC</li>
+        <li>Scikit-learn: pipelines, GridSearchCV</li>
+      </ul>
+      <div class="project-tag">📁 House Price Prediction · Churn Model</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-icon">🧠</div>
+      <h3>Deep Learning</h3>
+      <div class="duration">6–8 WEEKS</div>
+      <ul>
+        <li>Neural Networks: perceptrons, backprop, activations</li>
+        <li>CNNs for image classification (ResNet, VGG)</li>
+        <li>RNNs, LSTMs for sequence data</li>
+        <li>Transformers & Attention mechanism</li>
+        <li>PyTorch: tensors, autograd, custom training loops</li>
+        <li>Transfer Learning & Fine-tuning</li>
+      </ul>
+      <div class="project-tag">📁 Image Classifier · Sentiment Analysis</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-icon">💬</div>
+      <h3>NLP & LLMs</h3>
+      <div class="duration">4–6 WEEKS</div>
+      <ul>
+        <li>Text preprocessing: tokenization, TF-IDF, embeddings</li>
+        <li>BERT, GPT architecture understanding</li>
+        <li>HuggingFace Transformers library</li>
+        <li>Fine-tuning LLMs on custom data</li>
+        <li>RAG (Retrieval Augmented Generation)</li>
+        <li>LangChain for AI application development</li>
+      </ul>
+      <div class="project-tag">📁 AI Chatbot · Document Q&A System</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-icon">🚀</div>
+      <h3>MLOps & Deployment</h3>
+      <div class="duration">2–3 WEEKS</div>
+      <ul>
+        <li>FastAPI for ML model serving</li>
+        <li>Docker containerization for ML</li>
+        <li>MLflow for experiment tracking</li>
+        <li>Deploy to AWS/GCP/HuggingFace Spaces</li>
+        <li>Integrate ML APIs into MERN frontend</li>
+      </ul>
+      <div class="project-tag">📁 Full Stack AI App with ML backend</div>
+    </div>
+  </div>
+
+  <!-- PHASE 5: STAND OUT SKILLS -->
+  <div class="phase-header">
+    <div class="phase-num">05</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent5);">Stand-Out Skills</h2>
+      <div class="phase-meta">// MONTH 5 · NEXT.JS · TYPESCRIPT · DOCKER</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card rose">
+      <div class="card-icon">▲</div>
+      <h3>Next.js</h3>
+      <div class="duration">3–4 WEEKS</div>
+      <ul>
+        <li>SSR, SSG & ISR rendering strategies</li>
+        <li>App Router & file-based routing</li>
+        <li>API routes & server components</li>
+        <li>SEO optimization built-in</li>
+        <li>Image optimization & performance</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <div class="card-icon">𝙏𝙎</div>
+      <h3>TypeScript</h3>
+      <div class="duration">2–3 WEEKS (PARALLEL)</div>
+      <ul>
+        <li>Types, interfaces & generics</li>
+        <li>Type safety across full stack</li>
+        <li>Strongly typed React components</li>
+        <li>Industry standard for large codebases</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <div class="card-icon">🐳</div>
+      <h3>DevOps Basics</h3>
+      <div class="duration">2 WEEKS</div>
+      <ul>
+        <li>Docker & docker-compose</li>
+        <li>CI/CD with GitHub Actions</li>
+        <li>Deploy on Vercel, Railway, Render</li>
+        <li>Basic Linux & SSH commands</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <div class="card-icon">💼</div>
+      <h3>Portfolio Projects</h3>
+      <div class="duration">MONTHS 3–6</div>
+      <ul>
+        <li>E-commerce SaaS with auth & payments</li>
+        <li>Open source contribution (real collaboration)</li>
+        <li>Full Stack AI-powered application</li>
+        <li>ML model with React dashboard frontend</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MASTER TIMELINE -->
+  <div class="phase-header">
+    <div class="phase-num">06</div>
+    <div class="phase-info">
+      <h2 style="color: #e2e8f0;">Complete Timeline</h2>
+      <div class="phase-meta">// 6-MONTH OVERVIEW · MERN + DSA + AI/ML</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="master-timeline">
+    <div class="mt-item">
+      <div class="mt-dot" style="background: var(--accent1); border-color: var(--accent1);"></div>
+      <div class="mt-month">MONTH 1</div>
+      <div class="mt-title">Frontend Foundation</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(0,255,136,0.1); color: var(--accent1);">HTML/CSS</span>
+        <span class="mt-tag" style="background: rgba(0,255,136,0.1); color: var(--accent1);">JavaScript</span>
+        <span class="mt-tag" style="background: rgba(0,255,136,0.1); color: var(--accent1);">Git</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Arrays & Strings</span>
+      </div>
+    </div>
+    <div class="mt-item">
+      <div class="mt-dot" style="background: #60d394; border-color: #60d394;"></div>
+      <div class="mt-month">MONTH 2</div>
+      <div class="mt-title">React Mastery + Start Applying</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(0,255,136,0.1); color: var(--accent1);">React.js</span>
+        <span class="mt-tag" style="background: rgba(0,255,136,0.1); color: var(--accent1);">Tailwind CSS</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Sorting & Searching</span>
+        <span class="mt-tag" style="background: rgba(124,58,237,0.1); color: #a78bfa;">Apply to jobs</span>
+      </div>
+    </div>
+    <div class="mt-item">
+      <div class="mt-dot" style="background: var(--accent2); border-color: var(--accent2);"></div>
+      <div class="mt-month">MONTH 3</div>
+      <div class="mt-title">Backend Start + Python ML Foundations</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(124,58,237,0.15); color: #a78bfa;">Node.js</span>
+        <span class="mt-tag" style="background: rgba(124,58,237,0.15); color: #a78bfa;">Express</span>
+        <span class="mt-tag" style="background: rgba(6,182,212,0.1); color: var(--accent4);">NumPy/Pandas</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Recursion</span>
+      </div>
+    </div>
+    <div class="mt-item">
+      <div class="mt-dot" style="background: var(--accent4); border-color: var(--accent4);"></div>
+      <div class="mt-month">MONTH 4</div>
+      <div class="mt-title">Backend Complete + ML Algorithms</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(124,58,237,0.15); color: #a78bfa;">MongoDB</span>
+        <span class="mt-tag" style="background: rgba(124,58,237,0.15); color: #a78bfa;">Full Stack</span>
+        <span class="mt-tag" style="background: rgba(6,182,212,0.1); color: var(--accent4);">Scikit-learn</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Stacks/Queues</span>
+      </div>
+    </div>
+    <div class="mt-item">
+      <div class="mt-dot" style="background: var(--accent3); border-color: var(--accent3);"></div>
+      <div class="mt-month">MONTH 5</div>
+      <div class="mt-title">Stand-Out Skills + Deep Learning</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(244,63,94,0.1); color: var(--accent5);">Next.js</span>
+        <span class="mt-tag" style="background: rgba(244,63,94,0.1); color: var(--accent5);">TypeScript</span>
+        <span class="mt-tag" style="background: rgba(6,182,212,0.1); color: var(--accent4);">PyTorch / CNNs</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Trees & Graphs</span>
+      </div>
+    </div>
+    <div class="mt-item">
+      <div class="mt-dot" style="background: var(--accent5); border-color: var(--accent5);"></div>
+      <div class="mt-month">MONTH 6</div>
+      <div class="mt-title">Interview Prep + LLMs + Resume Polish</div>
+      <div class="mt-tags">
+        <span class="mt-tag" style="background: rgba(244,63,94,0.1); color: var(--accent5);">Interview Prep</span>
+        <span class="mt-tag" style="background: rgba(6,182,212,0.1); color: var(--accent4);">LangChain / RAG</span>
+        <span class="mt-tag" style="background: rgba(6,182,212,0.1); color: var(--accent4);">Full Stack AI App</span>
+        <span class="mt-tag" style="background: rgba(245,158,11,0.1); color: var(--accent3);">DSA: Dynamic Programming</span>
+        <span class="mt-tag" style="background: rgba(124,58,237,0.15); color: #a78bfa;">10–15 Apps/Week</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOB HUNT STRATEGY -->
+  <div class="phase-header" style="margin-top: 64px;">
+    <div class="phase-num">07</div>
+    <div class="phase-info">
+      <h2 style="color: var(--accent2);">Apply Early & Stand Out</h2>
+      <div class="phase-meta">// START MONTH 2 · DON'T WAIT UNTIL PERFECT</div>
+    </div>
+    <div class="phase-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card purple">
+      <div class="card-icon">📨</div>
+      <h3>Application Strategy</h3>
+      <ul>
+        <li>10–15 applications/week on Naukri, LinkedIn, company websites</li>
+        <li>Update resume every 2 weeks as skills grow</li>
+        <li>Send cold messages on LinkedIn to engineers and recruiters</li>
+        <li>Use ChatGPT to tailor resume per JD</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">💻</div>
+      <h3>Interview Prep (Month 6)</h3>
+      <ul>
+        <li>75 Hard LeetCode (Blind 75 list)</li>
+        <li>System Design basics: load balancers, caching, DBs</li>
+        <li>Behavioral prep using STAR method</li>
+        <li>Mock interviews on Pramp / Interviewing.io</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🌟</div>
+      <h3>Profile Building</h3>
+      <ul>
+        <li>GitHub: daily commits, pinned repos with READMEs</li>
+        <li>LinkedIn: projects, skills, endorsements</li>
+        <li>Portfolio website with live project demos</li>
+        <li>Kaggle profile for ML competitions</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <footer>
+    <p>Built from handwritten notes · Full Stack MERN + Python DSA + AI/ML/DL Roadmap</p>
+    <p style="margin-top: 8px;">Consistency > Intensity · <span class="highlight">2.5 hrs/day</span> for 6 months = Job Ready</p>
+  </footer>
+
+</div>
+</body>
+</html>
